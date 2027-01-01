@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>循环录 LoopRec — 1.8MB 零联网防断电安卓循环长录音工具（随身录音笔平替）</title>
+  <meta name="description" content="循环录（LoopRec）是一款仅 1.8MB、100% 物理零联网权限的 Android 循环分段长录音工具。支持 ADTS 断电不坏文件、来电抢占自动续录、跳过空白最高 5 倍速与一键无损仅导出说话声精华。" />
+  <meta name="keywords" content="循环录,LoopRec,安卓循环录音,防断电长录音,随身录音笔平替,零联网录音App,跳过空白回放,仅导出人声" />
+  <link rel="canonical" href="https://changfubai.github.io/looprec/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="循环录 LoopRec — 1.8MB 零联网防断电安卓循环长录音工具" />
+  <meta property="og:description" content="100% 物理零联网权限 · ADTS 断电不坏文件 · 麦克风礼让自动续录 · 1秒无损仅导说话声喂给 AI 转纪要" />
+  <meta property="og:url" content="https://changfubai.github.io/looprec/" />
+  <meta property="og:image" content="https://changfubai.github.io/looprec/assets/06_main_recording.jpg" />
+  <style>
+    :root {
+      --bg: #07080d;
+      --card: #11141f;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fa;
+      --muted: #9aa3b5;
+      --accent: #2dd4bf;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #10262b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+    }
+    h1 { font-size: clamp(28px, 5vw, 42px); margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 700px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #041311; }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #160d02; }
+    .meta-links { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); word-break: break-all; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 30px 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 28px 0 34px;
+    }
+    .shot-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+    }
+    .shot-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .shot-item span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .sku-box {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.10), rgba(17, 20, 31, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 24px;
+      padding: 26px;
+      margin: 36px 0;
+    }
+    .price-tag { font-size: 32px; font-weight: 800; color: var(--gold); }
+    .price-orig { font-size: 15px; color: var(--muted); text-decoration: line-through; margin-left: 8px; }
+    ul.clean { padding-left: 20px; color: var(--text); font-size: 15px; }
+    ul.clean li { margin-bottom: 8px; }
+    .notice { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 18px; margin-top: 32px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">100% 物理级零联网权限 · V1.3.2 仅 1.8 MB · Android 8.0+</span>
+    <h1>循环录 · LoopRec</h1>
+    <p class="lead">
+      把安卓手机变成免充电、防断电的随身循环分段录音笔。底层彻底剥离 <code>INTERNET</code> 联网权限，没电关机不坏文件、来电抢占自动续录、跳过空白 5 倍速回听，支持 1 秒无损提取纯说话声发给 AI 转纪要。
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" id="apk-download-link" href="./LoopRec-v1.3.2-free-release.apk" download="LoopRec-v1.3.2-free-release.apk">⬇️ 免费下载体验版 APK (V1.3.2 · 1.8 MB)</a>
+      <a class="btn btn-gold" href="#buy">🔑 获取 Pro 终身离线激活码 (早鸟 ¥5.99)</a>
+    </div>
+    <div class="meta-links">
+      备用下载镜像：<a href="https://github.com/changfubai/looprec/releases/download/v1.3.2/LoopRec-v1.3.2-free-release.apk">GitHub Releases 直链 (v1.3.2)</a>
+      · <a href="https://github.com/changfubai/looprec/releases/tag/v1.3.2" target="_blank" rel="noopener">版本发布与零联网校验说明</a>
+      · <a href="./LoopRec-v1.3.2-free-release.apk.sha256">SHA256 校验文件</a>
+    </div>
+    <div class="hash">
+      V1.3.2 官方签名免费体验包 SHA-256：a2461e3f97fe3b69511dc01945fc1b55529f20509e50e51bed79668097de6b67<br />
+      官方签名证书指纹 (Cert SHA-256)：830f46b1e86c6c18c4e9c8673c2308b2c080f7a6a6aff42a9363117d6ebc60bd
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🔒 物理零联网防泄密</h3>
+        <p>AndroidManifest 强制移除一切网络权限，系统级确保绝无半秒录音上传云端，不接任何统计与广告 SDK。</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ 没电关机不坏录音</h3>
+        <p>原生 ADTS 帧级流式落盘，断电前一秒完整可播；微信语音或来电占用麦克风期间静音留白，结束后自动无缝续录。</p>
+      </div>
+      <div class="card">
+        <h3>⚡ 1 秒无损仅导说话声</h3>
+        <p>双色人声分布轴自动跳过空白，无需重编码即可一键无损拼接纯人声精华，直接分享至豆包/通义听悟/Whisper 秒出文字纪要。</p>
+      </div>
+    </div>
+
+    <div class="shots">
+      <div class="shot-item">
+        <img src="./assets/06_main_recording.jpg" alt="循环录声学呼吸环录音主界面" loading="lazy" />
+        <span>声学呼吸环 · 一键锁重点</span>
+      </div>
+      <div class="shot-item">
+        <img src="./assets/09_player.jpg" alt="双色人声波形与跳过空白回放" loading="lazy" />
+        <span>双色人声轴 · 跳空白 / 仅导人声</span>
+      </div>
+      <div class="shot-item">
+        <img src="./assets/08_batch_select.jpg" alt="一键勾选空白无声段批量清理" loading="lazy" />
+        <span>一键勾选空白无声段清理</span>
+      </div>
+      <div class="shot-item">
+        <img src="./assets/01_privacy.jpg" alt="100%物理零联网隐私承诺" loading="lazy" />
+        <span>物理 0 联网权限防泄密承诺</span>
+      </div>
+    </div>
+
+    <div class="sku-box" id="buy">
+      <h2 style="margin-top:0;">解锁循环录 Pro 终身完整版（纯离线激活 · 绝无订阅）</h2>
+      <div>
+        <span class="price-tag">¥5.99</span>
+        <span style="color:var(--gold);font-weight:600;">首发早鸟买断（限前 200 份）</span>
+        <span class="price-orig">日常 ¥12.88</span>
+      </div>
+      <ul class="clean">
+        <li>解锁 <strong>1 GB ~ 64 GB 多周自动循环空间</strong> &amp; <strong>5 ~ 240 分钟自由分段时长</strong></li>
+        <li>解锁 <strong>无限段「永久保留」重点锁定</strong> &amp; <strong>无限时间轴重点书签</strong></li>
+        <li>解锁 <strong>0.5x ~ 5.0x 无级高倍速</strong>、远距小声放大增强 &amp; 三档识别灵敏度</li>
+        <li>解锁 <strong>一键无损「仅导出说话声精华」</strong>、一键批量清理全天空白无声段 &amp; 批量打包导出 ZIP</li>
+        <li>另提供 <strong>¥9.90 早鸟双机包（含 2 枚独立永久激活码）</strong>，主力机 + 备用机一次配齐</li>
+      </ul>
+      <div class="cta-row" style="margin-top:20px;margin-bottom:10px;">
+        <!-- Operator 上架面包多后执行 bash tools/update-mianbaoduo-url.sh "<面包多商品链接>" 自动回填并同步 GitHub Pages -->
+        <a class="btn btn-gold" id="mianbaoduo-checkout-btn" data-mbd-url="https://mbd.pub" href="https://mbd.pub" target="_blank" rel="noopener">
+          ⚡ 前往面包多 24h 自动发卡（微信 / 支付宝秒领激活码）
+        </a>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:8px 0 0;">
+        激活方法：付款后全选复制页面弹出的 <code>ELP1-...</code> 发货消息 → 打开循环录右上角「设置」→「升级循环录 Pro」→ 粘贴即可离线毫秒级永久解锁（换机可重复粘贴激活）。
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>📱 国产手机息屏长录不断流保活设置（30 秒必做）</h3>
+      <ul class="clean" style="color:var(--muted);font-size:14px;margin-bottom:0;">
+        <li><strong>小米 / 澎湃 OS</strong>：长按桌面图标 → 应用信息 → 省电策略选「无限制」，并在最近任务下拉给循环录「加锁」。</li>
+        <li><strong>华为 / 荣耀</strong>：设置 → 应用和服务 → 应用启动管理 → 关闭循环录「自动管理」，手动勾选允许后台运行。</li>
+        <li><strong>OPPO / 一加</strong>：应用详情 → 耗电管理 → 允许「完全后台行为」，并在多任务卡片右上角锁定。</li>
+        <li><strong>vivo / OriginOS</strong>：应用信息 → 电量 → 后台耗电管理选「允许后台高耗电」，并在多任务下滑加锁。</li>
+      </ul>
+    </div>
+
+    <div class="notice">
+      <p><strong>透明边界与合规须知：</strong>1. 仅支持 Android 8.0+ 机型；2. 受限于 Android 10+ 隐私隔离，不支持电话/微信语音通话双向内录（通话期间自动静音礼让并标记区间）；3. 因无网络权限无云同步，卸载应用会清空沙盒目录录音，换机或重装前请用设置页「导出备份包 (.zip)」保存重要录音。 · <a href="./privacy-policy.html">隐私政策与免责声明</a></p>
+    </div>
+  </div>
+</body>
+</html>
