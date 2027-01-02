@@ -109,6 +109,240 @@
     .notice { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 18px; margin-top: 32px; }
     a { color: var(--accent); }
   </style>
+<style id="ah-design-system-v1">
+/* === Autonomy-Hub High-Aesthetic UI & Micro-Motion System v1.0 (Directive #10) === */
+:root {
+  --ah-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ah-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ah-radius-xl: 18px;
+  --ah-radius-lg: 14px;
+  --ah-radius-md: 10px;
+  --ah-shadow-rest: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -4px rgba(15, 23, 42, 0.06);
+  --ah-shadow-hover: 0 4px 10px rgba(15, 23, 42, 0.06), 0 16px 32px -6px rgba(15, 23, 42, 0.11);
+  --ah-shadow-dark-rest: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px -6px rgba(0, 0, 0, 0.42);
+  --ah-shadow-dark-hover: 0 8px 20px rgba(0, 0, 0, 0.36), 0 20px 40px -8px rgba(0, 0, 0, 0.56);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular numbers for financial, tax, barcode & latency KPIs */
+.kpi-val, .stat-value, .metric-value, [data-ah-metric], td.num, .price, code {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3-Step Zero-Friction Beginner Onboarding Strip */
+.ah-onboarding-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 20px;
+  padding: 12px 14px;
+  border-radius: var(--ah-radius-lg);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), rgba(59, 130, 246, 0.06));
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  box-shadow: var(--ah-shadow-rest);
+}
+
+.ah-onboarding-strip[data-theme="dark"] {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.92));
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: var(--ah-shadow-dark-rest);
+}
+
+.ah-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--ah-radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: transform 240ms var(--ah-ease-out), border-color 220ms ease, box-shadow 240ms var(--ah-ease-out), background 220ms ease;
+}
+
+.ah-onboarding-strip[data-theme="dark"] .ah-step-pill {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+.ah-step-pill.is-active {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+  transform: translateY(-1px);
+}
+
+.ah-step-pill.is-done .ah-step-num {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.ah-step-num {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  transition: background 220ms ease, color 220ms ease, transform 240ms var(--ah-ease-spring);
+}
+
+.ah-onboarding-strip[data-theme="dark"] .ah-step-num {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.ah-step-pill.is-active .ah-step-num {
+  background: #059669;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.ah-step-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ah-step-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ah-step-desc {
+  font-size: 11.5px;
+  opacity: 0.76;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card & KPI Surface Micro-Interactions */
+.card, .panel, .kpi-card, .stat-card, .module-tab, .tier-card, .pricing-card, [data-ah-card] {
+  transition: transform 230ms var(--ah-ease-out), box-shadow 230ms var(--ah-ease-out), border-color 180ms ease;
+}
+
+.kpi-card:hover, .stat-card:hover, .module-tab:hover, .tier-card:hover, .pricing-card:hover, [data-ah-card]:hover {
+  transform: translateY(-2px);
+}
+
+/* Tactile Button Physics */
+button, .btn, [role="button"] {
+  transition: transform 160ms var(--ah-ease-out), box-shadow 200ms var(--ah-ease-out), filter 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+button:not(:disabled):hover, .btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active, .btn:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Dropzone Magnetic Feedback */
+.dropzone, .upload-zone, [data-ah-dropzone] {
+  transition: transform 240ms var(--ah-ease-out), border-color 200ms ease, background-color 200ms ease, box-shadow 240ms var(--ah-ease-out);
+}
+
+.dropzone:hover, .upload-zone:hover, [data-ah-dropzone]:hover,
+.dropzone.dragover, .upload-zone.dragover, [data-ah-dropzone].dragover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.18);
+}
+
+/* Result Reveal & Status Feedback Keyframes */
+@keyframes ahFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ahBadgePop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ah-reveal {
+  animation: ahFadeSlideUp 320ms var(--ah-ease-out) both;
+}
+
+.ah-badge-celebrate {
+  animation: ahBadgePop 360ms var(--ah-ease-spring) both;
+}
+
+/* Floating Status Toast */
+.ah-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 220ms var(--ah-ease-out), transform 240ms var(--ah-ease-out);
+}
+
+.ah-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 768px) {
+  .ah-onboarding-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -122,6 +356,29 @@
       <a class="btn btn-primary" id="apk-download-link" href="./LoopRec-v1.3.2-free-release.apk" download="LoopRec-v1.3.2-free-release.apk">⬇️ 免费下载体验版 APK (V1.3.2 · 1.8 MB)</a>
       <a class="btn btn-gold" href="#buy">🔑 获取 Pro 终身离线激活码 (早鸟 ¥5.99)</a>
     </div>
+<section class="ah-onboarding-strip" data-theme="dark" aria-label="3步极简上手引导">
+    <div class="ah-step-pill is-active" data-ah-step="1">
+      <span class="ah-step-num">1</span>
+      <div class="ah-step-text">
+        <span class="ah-step-title">下载1.8MB纯净安装包到闲置安卓机</span>
+        <span class="ah-step-desc">底层剥离联网权限，彻底杜绝录音外传风险</span>
+      </div>
+    </div>
+    <div class="ah-step-pill" data-ah-step="2">
+      <span class="ah-step-num">2</span>
+      <div class="ah-step-text">
+        <span class="ah-step-title">设好保留时长并开启后台循环分段录</span>
+        <span class="ah-step-desc">空间满自动覆盖最老片段，断电来电都不丢录音</span>
+      </div>
+    </div>
+    <div class="ah-step-pill" data-ah-step="3">
+      <span class="ah-step-num">3</span>
+      <div class="ah-step-text">
+        <span class="ah-step-title">跳过静音5倍速回听或一键提纯人声</span>
+        <span class="ah-step-desc">自动裁掉90%空白底噪，发给AI转会议纪要极快</span>
+      </div>
+    </div>
+</section>
     <div class="meta-links">
       备用下载镜像：<a href="https://github.com/changfubai/looprec/releases/download/v1.3.2/LoopRec-v1.3.2-free-release.apk">GitHub Releases 直链 (v1.3.2)</a>
       · <a href="https://github.com/changfubai/looprec/releases/tag/v1.3.2" target="_blank" rel="noopener">版本发布与零联网校验说明</a>
@@ -208,5 +465,130 @@
       <p><strong>透明边界与合规须知：</strong>1. 仅支持 Android 8.0+ 机型；2. 受限于 Android 10+ 隐私隔离，不支持电话/微信语音通话双向内录（通话期间自动静音礼让并标记区间）；3. 因无网络权限无云同步，卸载应用会清空沙盒目录录音，换机或重装前请用设置页「导出备份包 (.zip)」保存重要录音。 · <a href="./privacy-policy.html">隐私政策与免责声明</a></p>
     </div>
   </div>
+<script id="ah-micro-motion-v1">
+/* === Autonomy-Hub Micro-Motion & Result Celebration Runtime v1.0 === */
+(function () {
+  if (typeof window === 'undefined' || window.__AH_MOTION_READY__) return;
+  window.__AH_MOTION_READY__ = true;
+
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setOnboardingStep(stepNum) {
+    var pills = document.querySelectorAll('.ah-step-pill');
+    if (!pills.length) return;
+    pills.forEach(function (pill, idx) {
+      var n = idx + 1;
+      pill.classList.toggle('is-done', n < stepNum);
+      pill.classList.toggle('is-active', n === stepNum);
+      var badge = pill.querySelector('.ah-step-num');
+      if (badge) {
+        if (!badge.dataset.orig) badge.dataset.orig = badge.textContent;
+        badge.textContent = n < stepNum ? '✓' : badge.dataset.orig;
+      }
+    });
+  }
+
+  function showToast(message) {
+    if (!message) return;
+    var el = document.getElementById('ah-floating-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'ah-floating-toast';
+      el.className = 'ah-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = '✨ ' + message;
+    el.classList.add('is-visible');
+    clearTimeout(el.__hideTimer);
+    el.__hideTimer = setTimeout(function () {
+      el.classList.remove('is-visible');
+    }, 2600);
+  }
+
+  function animateNumericNode(el) {
+    if (reducedMotion || !el || el.__ahAnimating) return;
+    var raw = (el.textContent || '').trim();
+    var m = raw.match(/^([¥$€+-]?\s*)([0-9][0-9,]*(?:\.[0-9]+)?)(\s*(?:%|笔|条|人|张|分|项|ms|s|元)?)$/);
+    if (!m) return;
+    var prefix = m[1] || '';
+    var numStr = m[2].replace(/,/g, '');
+    var suffix = m[3] || '';
+    var target = parseFloat(numStr);
+    if (!isFinite(target) || target === 0) return;
+    var decimals = (numStr.split('.')[1] || '').length;
+    var hasComma = m[2].indexOf(',') !== -1;
+    var start = performance.now();
+    var duration = 380;
+    el.__ahAnimating = true;
+
+    function fmt(v) {
+      var fixed = v.toFixed(decimals);
+      if (hasComma) {
+        var parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        fixed = parts.join('.');
+      }
+      return prefix + fixed + suffix;
+    }
+
+    function tick(now) {
+      var p = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased);
+      if (p < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = raw;
+        el.__ahAnimating = false;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function pulseResults() {
+    var metrics = document.querySelectorAll('.kpi-val, .stat-value, .metric-value, [data-ah-metric]');
+    metrics.forEach(animateNumericNode);
+    var cards = document.querySelectorAll('.kpi-card, .stat-card, [data-ah-result]');
+    cards.forEach(function (c, i) {
+      if (reducedMotion) return;
+      c.classList.remove('ah-reveal');
+      c.style.animationDelay = Math.min(i * 35, 180) + 'ms';
+      void c.offsetWidth;
+      c.classList.add('ah-reveal');
+    });
+  }
+
+  window.ahSetStep = setOnboardingStep;
+  window.ahShowToast = showToast;
+  window.ahPulseResults = pulseResults;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setOnboardingStep(1);
+    document.body.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button, a.btn, [role="button"]') : null;
+      if (!btn) return;
+      var txt = (btn.textContent || '').trim();
+      if (/样本|样板|演练|体验|试跑|触发|冻结|开始|生成|导入/.test(txt)) {
+        setTimeout(function () {
+          setOnboardingStep(2);
+          pulseResults();
+        }, 60);
+      } else if (/导出|下载|复制|推送/.test(txt)) {
+        setOnboardingStep(3);
+      }
+    });
+    document.body.addEventListener('change', function (ev) {
+      if (ev.target && ev.target.type === 'file') {
+        setTimeout(function () {
+          setOnboardingStep(2);
+          pulseResults();
+        }, 90);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
