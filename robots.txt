@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://localfirstdev.site/looprec/sitemap.xml
