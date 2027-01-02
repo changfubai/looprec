@@ -364,6 +364,23 @@ button:not(:disabled):active, .btn:not(:disabled):active {
   <!-- AH_SOFTWARE_APP_JSONLD_END -->
 </head>
 <body>
+<!-- AH_SCENARIO_HUB_START -->
+<div style="background:linear-gradient(90deg,#78350f 0%,#0f172a 100%);color:#f8fafc;padding:10px 16px;font-size:13.5px;border-bottom:1px solid rgba(252,211,77,0.3);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;">
+  <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span style="background:#f59e0b;color:#0f172a;font-weight:800;font-size:11.5px;padding:2px 8px;border-radius:999px;">3秒痛点专场</span>
+      <span>快速直达实测向导：</span>
+      <a href="./android-screen-off-loop-recorder/" style="color:#fcd34d;font-weight:700;text-decoration:underline;">🚗 安卓息屏循环录 &amp; 旧手机改随身记录仪</a>
+      <span style="opacity:0.45;">|</span>
+      <a href="./domestic-phone-keepalive-checker/" style="color:#6ee7b7;font-weight:700;text-decoration:underline;">🛡️ 小米/华为/荣耀/vivo/OPPO 防杀后台30秒自检</a>
+    </div>
+    <button type="button" data-open-cro="PRO" style="background:#f59e0b;color:#0f172a;border:none;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:800;cursor:pointer;">
+      🛒 闲鱼 / 爱发电扫码秒发（¥5.99）
+    </button>
+  </div>
+</div>
+<!-- AH_SCENARIO_HUB_END -->
+
   <div class="wrap">
     <span class="badge">100% 物理级零联网权限 · V1.3.2 仅 1.8 MB · Android 8.0+</span>
     <h1>循环录 · LoopRec</h1>
@@ -1619,5 +1636,739 @@ button:not(:disabled):active, .btn:not(:disabled):active {
 
 </script>
 <!-- AH_XIANYU_QR_OVERLAY_END -->
+
+<!-- AH_CRO_DRAWER_START -->
+<style id="ah-cro-drawer-styles">
+  .ah-cro-backdrop {
+    position: fixed; inset: 0; z-index: 2147483000;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: flex-end;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .ah-cro-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+  .ah-cro-panel {
+    width: 100%; max-width: 480px; height: 100%; max-height: 100vh;
+    overflow-y: auto; background: #ffffff; color: #0f172a;
+    box-shadow: -16px 0 48px rgba(15, 23, 42, 0.28);
+    padding: 22px 22px 32px; box-sizing: border-box;
+    transform: translateX(100%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .ah-cro-backdrop.open .ah-cro-panel { transform: translateX(0); }
+  .ah-cro-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+  .ah-cro-head-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+  .ah-cro-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.35; }
+  .ah-cro-close {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 999px;
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+    font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .ah-cro-close:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .ah-cro-sku-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .ah-cro-sku-tab {
+    border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 12px;
+    padding: 10px 8px; cursor: pointer; text-align: center; transition: all 0.16s ease;
+  }
+  .ah-cro-sku-tab:hover { border-color: #94a3b8; }
+  .ah-cro-sku-tab.active { border-color: #d97706; background: #fffbeb; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15); }
+  .ah-cro-sku-tab .st-price { font-size: 18px; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .ah-cro-sku-tab.active .st-price { color: #b45309; }
+  .ah-cro-sku-tab .st-name { font-size: 12px; font-weight: 700; color: #475569; margin-top: 2px; }
+  .ah-cro-sku-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; }
+  .ah-cro-sku-title { font-size: 14px; font-weight: 800; color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ah-cro-sku-perks { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 12.5px; color: #334155; display: flex; flex-direction: column; gap: 5px; }
+  .ah-cro-ch-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ah-cro-ch-btn {
+    padding: 10px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1;
+    background: #ffffff; cursor: pointer; font-weight: 700; font-size: 13px; color: #334155;
+    display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s;
+  }
+  .ah-cro-ch-btn.active-xy { border-color: #d97706; background: #fffbeb; color: #92400e; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.14); }
+  .ah-cro-ch-btn.active-afd { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.14); }
+  .ah-cro-qr-card {
+    border: 1.5px solid #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    border-radius: 16px; padding: 16px; text-align: center;
+  }
+  .ah-cro-qr-card[data-channel="afdian"] {
+    border-color: #ddd6fe; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+  }
+  .ah-cro-qr-tag { font-size: 12px; font-weight: 800; color: #b45309; margin-bottom: 8px; }
+  .ah-cro-qr-card[data-channel="afdian"] .ah-cro-qr-tag { color: #6d28d9; }
+  .ah-cro-qr-svg {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #ffffff; padding: 10px; border-radius: 14px;
+    border: 1px solid #cbd5e1; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    min-width: 176px; min-height: 176px;
+  }
+  .ah-cro-qr-hint { font-size: 12.5px; color: #334155; margin-top: 10px; line-height: 1.5; }
+  .ah-cro-cta-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .ah-cro-primary-link {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 12px 16px; border-radius: 12px; text-decoration: none;
+    font-weight: 800; font-size: 14.5px; color: #ffffff; background: #d97706;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25); box-sizing: border-box;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .ah-cro-primary-link:hover { background: #b45309; transform: translateY(-1px); }
+  .ah-cro-copy-btn {
+    width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+    background: #ffffff; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .ah-cro-copy-btn:hover { background: #f1f5f9; }
+  .ah-cro-trust {
+    border-radius: 12px; background: #f8fafc; border: 1px dashed #cbd5e1;
+    padding: 11px 13px; font-size: 12px; color: #475569; line-height: 1.6;
+  }
+  .ah-cro-fab {
+    position: fixed; right: 18px; bottom: 18px; z-index: 2147482000;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 999px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff; font-size: 14px; font-weight: 800;
+    box-shadow: 0 12px 28px rgba(217, 119, 6, 0.36);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .ah-cro-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(217, 119, 6, 0.46); }
+  @media (max-width: 600px) {
+    .ah-cro-panel { max-width: 100%; padding: 18px 16px 28px; }
+    .ah-cro-fab { right: 12px; bottom: 12px; padding: 10px 15px; font-size: 13px; }
+  }
+</style>
+
+<button type="button" class="ah-cro-fab" id="ah-cro-fab-btn" data-open-cro="PRO">
+  🛒 闲鱼 / 爱发电早鸟激活码（¥5.99）
+</button>
+
+<div class="ah-cro-backdrop" id="ah-cro-drawer" role="dialog" aria-modal="true" aria-labelledby="ah-cro-drawer-title">
+  <div class="ah-cro-panel">
+    <div class="ah-cro-head">
+      <div>
+        <div class="ah-cro-head-badge">🛡️ 先装免费 APK 实测 · 满意再买终身码（仅限安卓/鸿蒙兼容）</div>
+        <h3 id="ah-cro-drawer-title">解锁「循环录 LoopRec Pro（1.8MB 零联网安卓离线版）」终身买断激活码</h3>
+      </div>
+      <button type="button" class="ah-cro-close" id="ah-cro-close-btn" aria-label="关闭收银抽屉">✕</button>
+    </div>
+
+    <div class="ah-cro-sku-tabs" id="ah-cro-sku-tabs"></div>
+
+    <div class="ah-cro-sku-box">
+      <div class="ah-cro-sku-title">
+        <span id="ah-cro-sku-name"></span>
+        <span id="ah-cro-sku-price" style="color:#b45309;font-size:18px;font-variant-numeric:tabular-nums;"></span>
+      </div>
+      <div id="ah-cro-sku-badge" style="font-size:11.5px;color:#047857;font-weight:700;margin-top:3px;"></div>
+      <ul class="ah-cro-sku-perks" id="ah-cro-sku-perks"></ul>
+    </div>
+
+    <div>
+      <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:6px;">选择您顺手的国内购码方式（3 秒直达免折腾）：</div>
+      <div class="ah-cro-ch-tabs">
+        <button type="button" class="ah-cro-ch-btn active-xy" id="ah-ch-xianyu-btn">🐟 闲鱼担保扫码（¥5.99）</button>
+        <button type="button" class="ah-cro-ch-btn" id="ah-ch-afdian-btn">⚡ 爱发电微信/支付宝自动发码</button>
+      </div>
+    </div>
+
+    <div class="ah-cro-qr-card" id="ah-cro-qr-card" data-channel="xianyu">
+      <div class="ah-cro-qr-tag" id="ah-cro-qr-tag">📱 手机「闲鱼 App / 支付宝」扫一扫 · 3 秒免电脑登录直拍</div>
+      <div class="ah-cro-qr-svg" id="ah-cro-qr-svg"></div>
+      <div class="ah-cro-qr-hint" id="ah-cro-qr-hint">享支付宝官方担保与闲鱼「描述不符包退」保障，拍下秒发永久离线激活码！</div>
+      <div class="ah-cro-cta-stack">
+        <a href="https://www.goofish.com/item?id=1111111967966" target="_blank" rel="noopener noreferrer" class="ah-cro-primary-link" id="ah-cro-direct-link">
+          🚀 直接打开商品页拍下 →
+        </a>
+        <button type="button" class="ah-cro-copy-btn" id="ah-cro-copy-url-btn">📋 复制购买直链（发微信/手机打开）</button>
+      </div>
+    </div>
+
+    <div class="ah-cro-trust">
+      <strong>📲 重要贴心提示（避免拍错）：</strong><br>
+      1. 本 App 为原生安卓安装包（仅 1.8MB，支持华为鸿蒙兼容模式、小米、荣耀、vivo、OPPO、三星等 Android 8.0+ 手机，<strong>苹果 iPhone / iOS 暂不支持</strong>）。<br>
+      2. 您可随时先 <a href="https://localfirstdev.site/looprec/LoopRec-v1.3.2-free-release.apk" style="color:#b45309;font-weight:800;">免费下载 1.8MB 官方 APK</a> 装上手机试录，确认息屏稳定再粘贴激活码永久解锁 Pro！
+      <div style="margin-top:6px;font-size:11.5px;color:#64748b;">
+        海外买家通道：<a href="https://changfubai.gumroad.com" target="_blank" rel="noopener noreferrer" style="color:#b45309;font-weight:700;">Gumroad 国际版直达 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="ah-cro-drawer-script">
+(function initAutonomyOfflineQr(globalScope) {
+  // ISO/IEC 18004 Error Correction Level M tables for Versions 1..10
+  // Format: [version, totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data, alignCenters]
+  const QR_V_TABLE = [
+    null,
+    [1, 26, 10, 1, 16, 0, 0, []],
+    [2, 44, 16, 1, 28, 0, 0, [6, 18]],
+    [3, 70, 26, 1, 44, 0, 0, [6, 22]],
+    [4, 100, 18, 2, 32, 0, 0, [6, 26]],
+    [5, 134, 24, 2, 43, 0, 0, [6, 30]],
+    [6, 172, 16, 4, 27, 0, 0, [6, 34]],
+    [7, 196, 18, 4, 31, 0, 0, [6, 22, 38]],
+    [8, 242, 22, 2, 38, 2, 39, [6, 24, 42]],
+    [9, 292, 22, 3, 36, 2, 37, [6, 26, 46]],
+    [10, 346, 26, 4, 43, 1, 44, [6, 28, 50]],
+  ];
+
+  // GF(256) exp/log tables with primitive polynomial 0x11D
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (function initGf() {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    let poly = new Uint8Array([1]);
+    for (let i = 0; i < degree; i++) {
+      const next = new Uint8Array(poly.length + 1);
+      const root = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsComputeRemainder(data, ecLen) {
+    const gen = rsGeneratorPoly(ecLen);
+    const rem = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ rem[0];
+      for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+      rem[ecLen - 1] = 0;
+      if (factor !== 0) {
+        for (let j = 0; j < ecLen; j++) {
+          rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+    }
+    return rem;
+  }
+
+  function toUtf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(String(str || ''));
+    }
+    const raw = unescape(encodeURIComponent(String(str || '')));
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+
+  function selectVersion(byteLen) {
+    for (let v = 1; v <= 10; v++) {
+      const spec = QR_V_TABLE[v];
+      const dataCodewords = spec[3] * spec[4] + spec[5] * spec[6];
+      const countBits = v <= 9 ? 8 : 16;
+      const neededBits = 4 + countBits + byteLen * 8;
+      if (neededBits <= dataCodewords * 8) return v;
+    }
+    throw new Error('QR payload exceeds supported Version 10-M capacity (213 bytes)');
+  }
+
+  function buildCodewords(bytes, version) {
+    const spec = QR_V_TABLE[version];
+    const ecPerBlock = spec[2];
+    const g1Blocks = spec[3];
+    const g1Data = spec[4];
+    const g2Blocks = spec[5];
+    const g2Data = spec[6];
+    const totalDataCodewords = g1Blocks * g1Data + g2Blocks * g2Data;
+
+    // Bit buffer
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    };
+    // Byte mode indicator = 0100
+    pushBits(0x4, 4);
+    pushBits(bytes.length, version <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+    const maxBits = totalDataCodewords * 8;
+    const termLen = Math.min(4, maxBits - bits.length);
+    pushBits(0, termLen);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataBytes = new Uint8Array(totalDataCodewords);
+    let idx = 0;
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataBytes[idx++] = b;
+    }
+    const padSeq = [0xec, 0x11];
+    let padIdx = 0;
+    while (idx < totalDataCodewords) {
+      dataBytes[idx++] = padSeq[padIdx & 1];
+      padIdx++;
+    }
+
+    // Split into RS blocks
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let b = 0; b < g1Blocks; b++) {
+      const blk = dataBytes.subarray(offset, offset + g1Data);
+      offset += g1Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(rsComputeRemainder(blk, ecPerBlock));
+    }
+    for (let b = 0; b < g2Blocks; b++) {
+      const blk = dataBytes.subarray(offset, offset + g2Data);
+      offset += g2Data;
+      dataBlocks.push(blk);
+      ecBlocks.push(rsComputeRemainder(blk, ecPerBlock));
+    }
+
+    // Interleave data codewords, then EC codewords
+    const out = [];
+    const maxDataLen = Math.max(g1Data, g2Data);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let b = 0; b < dataBlocks.length; b++) {
+        if (i < dataBlocks[b].length) out.push(dataBlocks[b][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlock; i++) {
+      for (let b = 0; b < ecBlocks.length; b++) {
+        out.push(ecBlocks[b][i]);
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function calcFormatBits(mask) {
+    // EC Level M = 00
+    const data = (0x0 << 3) | (mask & 0x7);
+    let rem = data << 10;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >>> i) & 1) rem ^= 0x537 << (i - 10);
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function calcVersionBits(version) {
+    let rem = version << 12;
+    for (let i = 17; i >= 12; i--) {
+      if ((rem >>> i) & 1) rem ^= 0x1f25 << (i - 12);
+    }
+    return (version << 12) | rem;
+  }
+
+  function evalMaskCond(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return false;
+    }
+  }
+
+  function computePenalty(mat, size) {
+    let penalty = 0;
+    // Rule 1: adjacent modules in row/col
+    for (let r = 0; r < size; r++) {
+      let runColor = mat[r][0], runLen = 1;
+      for (let c = 1; c < size; c++) {
+        if (mat[r][c] === runColor) {
+          runLen++;
+        } else {
+          if (runLen >= 5) penalty += 3 + (runLen - 5);
+          runColor = mat[r][c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) penalty += 3 + (runLen - 5);
+    }
+    for (let c = 0; c < size; c++) {
+      let runColor = mat[0][c], runLen = 1;
+      for (let r = 1; r < size; r++) {
+        if (mat[r][c] === runColor) {
+          runLen++;
+        } else {
+          if (runLen >= 5) penalty += 3 + (runLen - 5);
+          runColor = mat[r][c];
+          runLen = 1;
+        }
+      }
+      if (runLen >= 5) penalty += 3 + (runLen - 5);
+    }
+    // Rule 2: 2x2 blocks of same color
+    for (let r = 0; r < size - 1; r++) {
+      for (let c = 0; c < size - 1; c++) {
+        const v = mat[r][c];
+        if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) {
+          penalty += 3;
+        }
+      }
+    }
+    // Rule 3: finder-like 1:1:3:1:1 patterns
+    const patA = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    const patB = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c <= size - 11; c++) {
+        let mA = true, mB = true;
+        for (let k = 0; k < 11; k++) {
+          if (mat[r][c + k] !== patA[k]) mA = false;
+          if (mat[r][c + k] !== patB[k]) mB = false;
+        }
+        if (mA || mB) penalty += 40;
+      }
+    }
+    for (let c = 0; c < size; c++) {
+      for (let r = 0; r <= size - 11; r++) {
+        let mA = true, mB = true;
+        for (let k = 0; k < 11; k++) {
+          if (mat[r + k][c] !== patA[k]) mA = false;
+          if (mat[r + k][c] !== patB[k]) mB = false;
+        }
+        if (mA || mB) penalty += 40;
+      }
+    }
+    // Rule 4: dark ratio balance
+    let dark = 0;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) dark += mat[r][c];
+    }
+    const pct = (dark * 100) / (size * size);
+    const k = Math.floor(Math.abs(pct - 50) / 5);
+    penalty += k * 10;
+    return penalty;
+  }
+
+  function encodeMatrix(text) {
+    const bytes = toUtf8Bytes(text);
+    const version = selectVersion(bytes.length);
+    const size = version * 4 + 17;
+    const codewords = buildCodewords(bytes, version);
+
+    const modules = Array.from({ length: size }, () => new Uint8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        modules[r][c] = val ? 1 : 0;
+        isFunc[r][c] = 1;
+      }
+    };
+
+    // 1. Finder patterns + 1-module white separator
+    const drawFinder = (top, left) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = top + dr, c = left + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const isDark =
+            inOuter &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setFunc(r, c, isDark ? 1 : 0);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // 2. Alignment patterns
+    const centers = QR_V_TABLE[version][7];
+    for (let i = 0; i < centers.length; i++) {
+      for (let j = 0; j < centers.length; j++) {
+        const cr = centers[i], cc = centers[j];
+        if (isFunc[cr][cc]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dist = Math.max(Math.abs(dr), Math.abs(dc));
+            setFunc(cr + dr, cc + dc, dist !== 1 ? 1 : 0);
+          }
+        }
+      }
+    }
+
+    // 3. Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0 ? 1 : 0);
+      if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0 ? 1 : 0);
+    }
+
+    // 4. Reserve Format Info & Dark Module
+    for (let i = 0; i <= 8; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, 0);
+      if (!isFunc[i][8]) setFunc(i, 8, 0);
+    }
+    for (let i = 0; i < 8; i++) {
+      setFunc(8, size - 1 - i, 0);
+      setFunc(size - 1 - i, 8, 0);
+    }
+    setFunc(size - 8, 8, 1);
+
+    // 5. Version Information (for v >= 7)
+    if (version >= 7) {
+      const vBits = calcVersionBits(version);
+      for (let b = 0; b < 18; b++) {
+        const bit = (vBits >>> b) & 1;
+        const r = Math.floor(b / 3);
+        const c = size - 11 + (b % 3);
+        setFunc(r, c, bit);
+        setFunc(c, r, bit);
+      }
+    }
+
+    // 6. Place data + EC bits in standard upward/downward 2-column zigzag
+    let bitIdx = 0;
+    const totalBits = codewords.length * 8;
+    let upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = right - dx;
+          if (isFunc[r][c]) continue;
+          let bit = 0;
+          if (bitIdx < totalBits) {
+            bit = (codewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1;
+            bitIdx++;
+          }
+          modules[r][c] = bit;
+        }
+      }
+      upward = !upward;
+    }
+
+    const writeFormat = (mat, mask) => {
+      const fBits = calcFormatBits(mask);
+      // Copy 1 (top-left)
+      const tlCoords = [
+        [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+        [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+      ];
+      for (let i = 0; i < 15; i++) {
+        const bit = (fBits >>> (14 - i)) & 1;
+        mat[tlCoords[i][0]][tlCoords[i][1]] = bit;
+      }
+      // Copy 2 (bottom-left + top-right)
+      for (let i = 0; i < 7; i++) {
+        mat[size - 1 - i][8] = (fBits >>> (14 - i)) & 1;
+      }
+      for (let i = 0; i < 8; i++) {
+        mat[8][size - 8 + i] = (fBits >>> (7 - i)) & 1;
+      }
+    };
+
+    // 7. Evaluate all 8 masks and pick lowest penalty
+    let bestMask = 0;
+    let bestPenalty = Infinity;
+    let bestMat = null;
+    for (let mask = 0; mask < 8; mask++) {
+      const cand = modules.map((row) => new Uint8Array(row));
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!isFunc[r][c] && evalMaskCond(mask, r, c)) {
+            cand[r][c] ^= 1;
+          }
+        }
+      }
+      writeFormat(cand, mask);
+      const pen = computePenalty(cand, size);
+      if (pen < bestPenalty) {
+        bestPenalty = pen;
+        bestMask = mask;
+        bestMat = cand;
+      }
+    }
+
+    return {
+      version,
+      ecLevel: 'M',
+      mask: bestMask,
+      size,
+      modules: bestMat,
+    };
+  }
+
+  function renderSvg(text, opts) {
+    const o = opts || {};
+    const margin = Number.isFinite(o.margin) ? o.margin : 4;
+    const fg = o.fg || '#0f172a';
+    const bg = o.bg || '#ffffff';
+    const px = Number.isFinite(o.size) ? o.size : 220;
+    const qr = encodeMatrix(text);
+    const dim = qr.size + margin * 2;
+    const cmds = [];
+    for (let r = 0; r < qr.size; r++) {
+      let c = 0;
+      while (c < qr.size) {
+        if (qr.modules[r][c] === 1) {
+          const start = c;
+          while (c < qr.size && qr.modules[r][c] === 1) c++;
+          cmds.push('M' + (start + margin) + ' ' + (r + margin) + 'h' + (c - start) + 'v1h-' + (c - start) + 'z');
+        } else {
+          c++;
+        }
+      }
+    }
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges" role="img" aria-label="手机扫码直拍二维码">' +
+      '<rect width="' + dim + '" height="' + dim + '" fill="' + bg + '"/>' +
+      '<path fill="' + fg + '" d="' + cmds.join('') + '"/>' +
+      '</svg>'
+    );
+  }
+
+  globalScope.AutonomyOfflineQr = {
+    encodeMatrix,
+    renderSvg,
+    calcFormatBits,
+    calcVersionBits,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+
+(function initAhCroDrawer() {
+  if (window.__AH_CRO_DRAWER_READY__) return;
+  window.__AH_CRO_DRAWER_READY__ = true;
+
+  const CFG = {"brandName":"循环录 LoopRec Pro（1.8MB 零联网安卓离线版）","afdianUrl":"https://afdian.com/item/73334f56065511f2998a525400c8052f","gumroadUrl":"https://changfubai.gumroad.com","apkUrl":"https://localfirstdev.site/looprec/LoopRec-v1.3.2-free-release.apk","skus":[{"key":"PRO","shortName":"单机终身早鸟码","badge":"🔥 首发早鸟买断（原价 ¥12.88 · 零月费）","name":"单机终身买断 Pro 离线激活码（1 台安卓手机永久解锁）","price":"¥5.99","origPrice":"日常 ¥12.88","xianyuUrl":"https://www.goofish.com/item?id=1111111967966","perks":["一次激活终身有效，物理无联网权限（系统权限列表连访问网络都没有，录音绝不外传）","解锁 1GB~64GB 自动循环覆盖空间 + 无限段「重点永久锁定」不爆手机内存","没电自动关机前最后 1 秒录音照样完整能播，来电/微信语音打断挂断后自动续录","解锁「一键剔除空白静音 · 仅导出说话人声精华」与最高 5 倍速快听"]},{"key":"DUAL","shortName":"主力+旧机双机包","badge":"🚗 旧安卓机变身行车/随身记录仪爆款","name":"早鸟双机终身包（含 2 枚独立永久离线激活码 · 单码不到 5 元）","price":"¥9.90","origPrice":"两台原价 ¥25.76","xianyuUrl":"https://www.goofish.com/item?id=1111111967966","perks":["一次获发 2 枚独立永久离线激活码：1 枚装随身主力安卓机，1 枚装抽屉闲置旧安卓机","旧手机插电放车里/工位/床头，零成本平替 599 元专业防断电循环录音笔","闲鱼链接内支持拍双机规格或直接拍 2 份极速发 2 枚独立永久码，爱发电同步支持"]}]};
+  let activeSkuKey = "PRO";
+  let activeChannel = 'xianyu';
+
+  const drawer = document.getElementById('ah-cro-drawer');
+  const tabsHost = document.getElementById('ah-cro-sku-tabs');
+  const nameEl = document.getElementById('ah-cro-sku-name');
+  const priceEl = document.getElementById('ah-cro-sku-price');
+  const badgeEl = document.getElementById('ah-cro-sku-badge');
+  const perksEl = document.getElementById('ah-cro-sku-perks');
+  const qrCard = document.getElementById('ah-cro-qr-card');
+  const qrTag = document.getElementById('ah-cro-qr-tag');
+  const qrSvg = document.getElementById('ah-cro-qr-svg');
+  const qrHint = document.getElementById('ah-cro-qr-hint');
+  const directLink = document.getElementById('ah-cro-direct-link');
+  const copyBtn = document.getElementById('ah-cro-copy-url-btn');
+  const xyBtn = document.getElementById('ah-ch-xianyu-btn');
+  const afdBtn = document.getElementById('ah-ch-afdian-btn');
+
+  function getActiveSku() {
+    return CFG.skus.find((s) => s.key === activeSkuKey) || CFG.skus[0];
+  }
+
+  function getTargetUrl(sku) {
+    return activeChannel === 'afdian' ? CFG.afdianUrl : sku.xianyuUrl;
+  }
+
+  function renderDrawer() {
+    const sku = getActiveSku();
+    tabsHost.innerHTML = CFG.skus.map((s) =>
+      '<button type="button" class="ah-cro-sku-tab' + (s.key === sku.key ? ' active' : '') + '" data-sku="' + s.key + '">' +
+        '<div class="st-price">' + s.price + '</div>' +
+        '<div class="st-name">' + s.shortName + '</div>' +
+      '</button>'
+    ).join('');
+
+    tabsHost.querySelectorAll('.ah-cro-sku-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSkuKey = btn.getAttribute('data-sku');
+        renderDrawer();
+      });
+    });
+
+    nameEl.textContent = sku.name;
+    priceEl.textContent = sku.price;
+    badgeEl.textContent = sku.badge + '（' + sku.origPrice + '）';
+    perksEl.innerHTML = sku.perks.map((p) => '<li>✅ ' + p + '</li>').join('');
+
+    xyBtn.className = 'ah-cro-ch-btn' + (activeChannel === 'xianyu' ? ' active-xy' : '');
+    afdBtn.className = 'ah-cro-ch-btn' + (activeChannel === 'afdian' ? ' active-afd' : '');
+    qrCard.setAttribute('data-channel', activeChannel);
+
+    const url = getTargetUrl(sku);
+    if (window.AutonomyOfflineQr && typeof window.AutonomyOfflineQr.renderSvg === 'function') {
+      qrSvg.innerHTML = window.AutonomyOfflineQr.renderSvg(url, {
+        size: 172,
+        margin: 3,
+        fg: activeChannel === 'afdian' ? '#3b0764' : '#0f172a',
+        bg: '#ffffff'
+      });
+    }
+    directLink.href = url;
+
+    if (activeChannel === 'xianyu') {
+      qrTag.textContent = '📱 手机「闲鱼 App / 支付宝」扫一扫 · 3 秒免登录直拍（' + sku.price + '）';
+      qrHint.textContent = '支付宝官方担保 + 闲鱼无忧卖保障，拍下秒发离线永久激活码，粘贴进 App 即刻解锁！';
+      directLink.textContent = '🐟 打开闲鱼商品页直拍（' + sku.price + '）→';
+      directLink.style.background = '#d97706';
+    } else {
+      qrTag.textContent = '⚡ 微信 / 支付宝扫码打开「爱发电」24h 在线自动发码';
+      qrHint.textContent = '无需安装闲鱼 App，微信或支付宝扫码直接支付 ¥5.99 即刻领取专属离线永久激活码！';
+      directLink.textContent = '⚡ 前往爱发电商品页直拍 →';
+      directLink.style.background = '#7c3aed';
+    }
+  }
+
+  function openCroDrawer(skuKey, channel) {
+    if (skuKey && CFG.skus.some((s) => s.key === skuKey)) activeSkuKey = skuKey;
+    if (channel === 'xianyu' || channel === 'afdian') activeChannel = channel;
+    renderDrawer();
+    drawer.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  function closeCroDrawer() {
+    drawer.classList.remove('open');
+    document.documentElement.style.overflow = '';
+  }
+
+  window.openAhCroDrawer = openCroDrawer;
+
+  xyBtn.addEventListener('click', () => { activeChannel = 'xianyu'; renderDrawer(); });
+  afdBtn.addEventListener('click', () => { activeChannel = 'afdian'; renderDrawer(); });
+  document.getElementById('ah-cro-close-btn').addEventListener('click', closeCroDrawer);
+  drawer.addEventListener('click', (e) => { if (e.target === drawer) closeCroDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeCroDrawer();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const url = getTargetUrl(getActiveSku());
+    try { await navigator.clipboard.writeText(url); } catch (_) {}
+    copyBtn.textContent = '✅ 已复制购码链接！可发微信或手机打开';
+    setTimeout(() => { copyBtn.textContent = '📋 复制购买直链（发微信/手机打开）'; }, 2200);
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-open-cro]');
+    if (!trigger) return;
+    e.preventDefault();
+    const sku = trigger.getAttribute('data-open-cro') || 'PRO';
+    const ch = trigger.getAttribute('data-cro-channel') || 'xianyu';
+    openCroDrawer(sku, ch);
+  });
+
+  renderDrawer();
+})();
+</script>
+<!-- AH_CRO_DRAWER_END -->
+
 </body>
 </html>
