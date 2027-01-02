@@ -2,11 +2,11 @@
 
 > **1.8 MB 超轻量 · 100% 物理级零 `INTERNET` 联网权限 · 安卓防断电循环分段长录音工具（随身录音笔平替）**
 
-- 🌐 **官方下载落地页与国产 ROM 保活指南**：**[https://changfubai.github.io/looprec/](https://changfubai.github.io/looprec/)**
-- 📦 **V1.3.2 免费体验版直链（GitHub Pages CDN）**：**[LoopRec-v1.3.2-free-release.apk](https://changfubai.github.io/looprec/LoopRec-v1.3.2-free-release.apk)**
+- 🌐 **官方下载落地页与国产 ROM 保活指南**：**[https://localfirstdev.site/looprec/](https://localfirstdev.site/looprec/)**
+- 📦 **V1.3.2 免费体验版直链（GitHub Pages CDN）**：**[LoopRec-v1.3.2-free-release.apk](https://localfirstdev.site/looprec/LoopRec-v1.3.2-free-release.apk)**
 - 🏷️ **GitHub Releases 归档下载**：**[Releases / v1.3.2](https://github.com/changfubai/looprec/releases/tag/v1.3.2)**
-- 🔑 **获取 Pro 终身离线激活码（早鸟 ¥5.99 一次性买断，无订阅）**：**[https://changfubai.github.io/looprec/#buy](https://changfubai.github.io/looprec/#buy)**
-- 🛡️ **隐私政策与合规说明**：**[privacy-policy.html](https://changfubai.github.io/looprec/privacy-policy.html)**
+- 🔑 **获取 Pro 终身离线激活码（早鸟 ¥5.99 一次性买断，无订阅）**：**[https://localfirstdev.site/looprec/#buy](https://localfirstdev.site/looprec/#buy)**
+- 🛡️ **隐私政策与合规说明**：**[privacy-policy.html](https://localfirstdev.site/looprec/privacy-policy.html)**
 
 ---
 
